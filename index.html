@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初鹿野ことな 非公式語録資料集</title>
+  <meta name="description" content="YouTubeチャンネル @hajikano_kotona の発話動画153本・142時間・約217.7万字の書き起こしをもとに編んだ、非公式の個人資料集・語録索引。" />
+  <meta property="og:title" content="初鹿野ことな 非公式語録資料集" />
+  <meta property="og:description" content="発話動画153本・約217.7万字から編んだ、初鹿野ことなの人物覚書・6つのテーマ読解・全39語録索引。" />
+  <meta property="og:type" content="website" />
+  <script>
+    // 初期表示時のちらつき（FOUC）防止：保存済み設定またはOSの配色に従う
+    (function () {
+      try {
+        var saved = localStorage.getItem("kotona_zine_theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead" id="top">
+      <a class="site-name" href="#top">初鹿野ことな 非公式語録資料集</a>
+      <nav class="masthead-nav" aria-label="ページ内移動">
+        <a href="#toc">目次</a>
+        <a href="#appendix-index">語録索引</a>
+        <a href="#appendix-stats">集計</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">昼 → 夜</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 扉 -->
+      <section class="frontispiece" aria-label="扉と前書き">
+        <figure class="epigraph">
+          <blockquote id="epigraph-quote" class="epigraph-quote">
+            「みんなもうインターネットに騙されないでほしい。これからリプ返してくるよ、よーいドン！って言ってくるタイプの人は、こっちのこと下に見てるからね。」
+          </blockquote>
+          <figcaption class="epigraph-meta">
+            <span id="epigraph-cite">インターネットに騙されないでください #vtuber #個人vtuber（00:00）</span>
+            <span class="epigraph-actions">
+              <span id="epigraph-links">
+                <a href="#q-01">索引 #01</a>
+                <a href="https://www.youtube.com/watch?v=nyPT3Pu-wrM" target="_blank" rel="noopener noreferrer">動画を開く →</a>
+              </span>
+              <button type="button" id="next-quote-btn" class="text-action">ほかの一節</button>
+            </span>
+          </figcaption>
+        </figure>
+
+        <div class="preface">
+          <h1>この資料集について</h1>
+          <p>
+            YouTubeチャンネル <a href="https://www.youtube.com/@hajikano_kotona/" target="_blank" rel="noopener noreferrer">初鹿野ことな（@hajikano_kotona）</a> に公開されている動画のうち、発話のある全153本・142時間20分・約217万7,000字を書き起こし、言葉の癖と人となりを6つの切り口でまとめた非公式の個人資料集です。
+          </p>
+          <p>
+            全肯定も色恋営業もせず、ネットのお約束や人間関係の面倒くささを平熱のまま言語化する語り口を、なるべく本人の言葉に語らせる形で編みました。すべての引用には該当秒数から開くYouTubeリンクを添えています。
+          </p>
+          <p class="specimen-line">
+            底本：公開動画154本のうち発話のある153本（配信83・通常動画45・ショート25／計142.3時間・2,177,000字）。残り1本『作業用BGM』は発話がほぼ無いため未収録。
+          </p>
+        </div>
+      </section>
+
+      <!-- 目次 -->
+      <nav class="toc" id="toc" aria-label="目次">
+        <h2 class="toc-heading">目次</h2>
+        <ol id="toc-list" class="toc-list"></ol>
+      </nav>
+
+      <!-- 本文：六つの章 -->
+      <div id="chapters-root"></div>
+
+      <!-- 付録一：本人発言による覚書 -->
+      <section class="appendix" id="appendix-profile">
+        <h2>付録一、ことなについて</h2>
+        <p class="appendix-intro">動画・ラジオ内の本人発言から拾った基本情報の覚書。</p>
+        <dl id="profile-dl" class="profile-dl"></dl>
+        <div class="chapter-foot">
+          <span></span>
+          <a href="#toc">↑ 目次へ</a>
+        </div>
+      </section>
+
+      <!-- 付録二：語録索引 -->
+      <section class="appendix" id="appendix-index">
+        <h2>付録二、語録索引</h2>
+        <p class="appendix-intro">
+          全39件を一覧しています。ひらがな・カタカナ・全角半角を区別せず検索でき、絞り込み状態はURLに反映されます。
+        </p>
+
+        <div class="index-controls">
+          <div class="search-row">
+            <input
+              type="search"
+              id="index-search"
+              class="search-input"
+              placeholder="語録を検索（例：リプ返、二郎、ガチ恋、軍手）"
+              aria-label="語録を検索"
+            />
+            <span id="index-count" class="index-count">39 / 39件</span>
+          </div>
+          <div id="index-tabs" class="index-tabs" role="group" aria-label="テーマ絞り込み"></div>
+        </div>
+
+        <ol id="quote-index" class="quote-index"></ol>
+
+        <div class="chapter-foot">
+          <span></span>
+          <a href="#toc">↑ 目次へ</a>
+        </div>
+      </section>
+
+      <!-- 付録三：数えたもの -->
+      <section class="appendix" id="appendix-stats">
+        <h2>付録三、数えたもの</h2>
+        <p class="appendix-intro">
+          153本の書き起こしテキストから単純集計した数字の記録です。
+        </p>
+
+        <h3 class="stats-subhead">カテゴリ別ボリューム</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>区分</th>
+                <th class="num">本数</th>
+                <th class="num">時間</th>
+                <th class="num">字幕キュー</th>
+                <th class="num">文字数</th>
+              </tr>
+            </thead>
+            <tbody id="stats-tab-body"></tbody>
+          </table>
+        </div>
+
+        <h3 class="stats-subhead">頻出テーマ・語句の出現回数</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>語句群</th>
+                <th class="bar-cell">比率</th>
+                <th class="num">出現回数</th>
+              </tr>
+            </thead>
+            <tbody id="stats-kw-body"></tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※音声認識テキスト内の単純出現回数（表記揺れ合算）。「ラーメン／二郎／天一」が527回と、Twitter（536回）やオタク（530回）に並ぶ水準だった。
+        </p>
+
+        <h3 class="stats-subhead">最長アーカイブ（上位6本）</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>配信タイトル</th>
+                <th class="num">時間</th>
+                <th class="num">文字数</th>
+              </tr>
+            </thead>
+            <tbody id="stats-longest-body"></tbody>
+          </table>
+        </div>
+
+        <h3 class="stats-subhead">トーク密度（1分あたりの発話文字数・15分以上の回）</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>タイトル</th>
+                <th class="num">密度</th>
+                <th class="num">時間</th>
+              </tr>
+            </thead>
+            <tbody id="stats-talk-body"></tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※上位はいずれも『ちょこっとなラジオ』および顔出しなしラジオ雑談回。
+        </p>
+
+        <div class="chapter-foot">
+          <span></span>
+          <a href="#toc">↑ 目次へ</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 奥付 -->
+    <footer class="colophon">
+      <h2 class="colophon-title">奥付</h2>
+      <dl>
+        <div class="colophon-row">
+          <dt>書名</dt>
+          <dd>初鹿野ことな 非公式語録資料集</dd>
+        </div>
+        <div class="colophon-row">
+          <dt>対象</dt>
+          <dd><a href="https://www.youtube.com/@hajikano_kotona/" target="_blank" rel="noopener noreferrer">初鹿野ことな 公式YouTubeチャンネル (@hajikano_kotona)</a></dd>
+        </div>
+        <div class="colophon-row">
+          <dt>底本</dt>
+          <dd>公開動画153本の Google Cloud Speech-to-Text V2 (Chirp 3) 書き起こしデータ（未収録：作業用BGM 1本）</dd>
+        </div>
+        <div class="colophon-row">
+          <dt>更新履歴</dt>
+          <dd>2026.12.07 初版作成／同人資料集組版へ全面改訂</dd>
+        </div>
+      </dl>
+      <p class="colophon-legal">
+        本サイトはファンによる非公式の個人資料集です。ご本人および関係者とは一切関係ありません。引用文には音声認識由来の表記揺れが含まれる場合があります。正確なニュアンスは必ず各リンク先の公式動画でご確認ください。
+      </p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
